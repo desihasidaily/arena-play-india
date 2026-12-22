@@ -331,11 +331,11 @@ let startAdShowing=false,startAdController=null;
 async function startMatchWithAd(st,mode,cb){
  if(match){alert('Finish your current match first');if(cb)cb(false);return}
  if(startAdShowing)return;
- startAdShowing=true;status('📺 One quick ad, then your game starts…');
+ startAdShowing=true;status('📺 Ad loading… one quick ad, then your game starts');
  try{
   if(!startAdController&&window.Adsgram&&typeof window.Adsgram.init==='function')startAdController=window.Adsgram.init({blockId:'int-67179'});
   if(startAdController)await startAdController.show();
- }catch(e){/* no ad available: start anyway */}
+ }catch(e){status('📺 No ad available right now — starting your game');log('Start ad: '+(e&&e.description?e.description:'no fill'))}
  startAdShowing=false;
  const ok=startMatch(st,mode);if(cb)cb(ok);
 }
@@ -376,7 +376,7 @@ $('freeHumanBtn').onclick=()=>{
  if(S.adCredits<1)return alert('Watch 2 ads first to unlock 1 Free Human Match \ud83d\udcfa\ud83d\udcfa');
  startMatchWithAd(0,'ad-free',ok=>{if(ok){S.adCredits--;save();renderAds();goTab('game')}})
 };
-renderAds();
+renderAds();try{if(window.Adsgram)startAdController=window.Adsgram.init({blockId:'int-67179'})}catch(e){}
 /* ---------- leaderboard ---------- */
 function renderLB(){let name=tg?.initDataUnsafe?.user?.first_name||'You';
  if(sbRows&&sbRows.length){$('lb').innerHTML=sbRows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+escHtml(r.username||'Player')+(r.player_id===sbPlayerId?' (You)':'')+'</td><td>'+(r.wins||0)+'</td><td>—</td><td>🪙'+(+r.score||0).toLocaleString()+'</td></tr>').join('')}
