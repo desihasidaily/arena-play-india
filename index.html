@@ -37,12 +37,13 @@ button.act{width:100%;border:0;border-radius:14px;padding:14px;font-weight:900;f
 .dice{font-size:64px;text-align:center;line-height:1}.status{text-align:center;font-weight:800;min-height:24px;margin:8px}.log{background:#0007;border-radius:12px;padding:10px;font-size:12px;max-height:130px;overflow:auto;text-align:left}.log div{margin:4px 0;opacity:.92}
 .videos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vid{aspect-ratio:3/4;background:linear-gradient(160deg,#1e293b,#312e81);border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;font-size:54px}.vid video{width:100%;height:100%;object-fit:cover}.vid label{position:absolute;left:8px;bottom:8px;background:#000a;padding:4px 9px;border-radius:99px;font-size:12px}
 table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid #ffffff1c;text-align:left}.nav{position:fixed;left:0;right:0;bottom:0;background:#0b1026f2;border-top:1px solid #ffffff22;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}.nav button{background:none;border:0;color:#cbd5e1;font-weight:800;font-size:12px;cursor:pointer}.nav button.sel{color:#fbbf24}.nav span{display:block;font-size:21px}
-.starsMatch{border:3px solid #fbbf24;background:linear-gradient(145deg,#f59e0b44,#7c3aed44);text-align:center}.starsMatch h2{margin:4px 0;font-size:26px}.starsFlow{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900;font-size:18px;margin:12px 0}.starsFlow span{background:#0007;border:1px solid #fbbf2466;border-radius:14px;padding:10px 12px}.starsFlow i{font-style:normal;color:#fde68a}.liveBadge{display:inline-block;background:#22c55e;color:#04150a;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:99px;padding:3px 9px;vertical-align:middle}.starsCard{border:2px solid #fbbf24;background:linear-gradient(145deg,#f59e0b33,#7c3aed33);box-shadow:0 16px 40px #f59e0b33}.starsGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.starItem{background:#0006;border:1px solid #fbbf2455;border-radius:14px;padding:12px;text-align:center}.starItem b{display:block;font-size:16px}.starItem span{color:#fde68a;font-weight:900}small{opacity:.8;line-height:1.55}.warn{border-color:#f59e0b88;background:#f59e0b18}.hidden{display:none}input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0006;color:#fff;margin-top:8px}
+.starsMatch{border:3px solid #fbbf24;background:linear-gradient(145deg,#f59e0b44,#7c3aed44);text-align:center}.starsMatch h2{margin:4px 0;font-size:26px}.starsFlow{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font-weight:900;font-size:18px;margin:12px 0}.starsFlow span{background:#0007;border:1px solid #fbbf2466;border-radius:14px;padding:10px 12px}.starsFlow i{font-style:normal;color:#fde68a}.liveBadge{display:inline-block;background:#22c55e;color:#04150a;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:99px;padding:3px 9px;vertical-align:middle}.starsCard{border:2px solid #fbbf24;background:linear-gradient(145deg,#f59e0b33,#7c3aed33);box-shadow:0 16px 40px #f59e0b33}.starsGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.starItem{background:#0006;border:1px solid #fbbf2455;border-radius:14px;padding:12px;text-align:center}.starItem b{display:block;font-size:16px}.starItem span{color:#fde68a;font-weight:900}small{opacity:.8;line-height:1.55}.warn{border-color:#f59e0b88;background:#f59e0b18}.freeCard{border:3px solid #22c55e;background:linear-gradient(145deg,#22c55e33,#0ea5e933);text-align:center}.freeCard h2{margin:4px 0;font-size:24px}.adDots{display:flex;justify-content:center;gap:10px;margin:12px 0}.adDot{background:#0007;border:2px solid #ffffff44;border-radius:14px;padding:10px 16px;font-weight:900;opacity:.65}.adDot.done{border-color:#22c55e;background:#22c55e44;opacity:1}.adModal{position:fixed;inset:0;background:#000c;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}.adBox{background:linear-gradient(160deg,#111827,#1e1b4b);border:2px solid #22c55e;border-radius:22px;padding:22px;max-width:420px;width:100%;text-align:center;box-shadow:0 24px 60px #000}.adScreen{aspect-ratio:16/9;background:linear-gradient(135deg,#0ea5e9,#22c55e);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#04150a;margin:14px 0}.adScreen small{font-size:13px}.adBar{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}.adBar i{display:block;height:100%;width:0;background:#22c55e;transition:width .1s linear}.hidden{display:none}input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0006;color:#fff;margin-top:8px}
 </style></head><body>
 <div class="top"><div><h1>🎲 Ludo Global <span class="liveBadge">LIVE BETA</span></h1><div class="sub">Ludo • Snake &amp; Ladder • Chess — play with friends<br>👥 <span class="sbCount">…</span> players joined</div></div><div class="wallet">🪙 <span id="coins">0</span></div></div>
 
 <section id="tab-play">
 <div class="card starsCard starsMatch"><b>⭐⭐ TELEGRAM STARS MATCH ⭐⭐</b><h2>10 ⭐ vs 10 ⭐</h2><div class="starsFlow"><span>You<br>⭐ 10</span><i>+</i><span>Opponent<br>⭐ 10</span><i>=</i><span>Pot<br>⭐ 20</span></div><div class="starsFlow"><span>🏆 Winner gets<br>⭐ 18</span><span>🏠 House fee<br>⭐ 2</span><span>🤝 Draw<br>Both refunded ⭐ 10</span></div><p><small><b>Both players enter 10 Telegram Stars. Winner receives 18 Stars, house keeps 2 Stars. If the match is a draw, both players get their full 10 Stars back and the house fee is 0.</b></small></p><small><b>Live Beta:</b> official Telegram Stars checkout is being connected, so <b>no Stars are charged or paid out yet</b>. This match shows the exact payout rule that will apply when Telegram's official payment sheet is enabled — never pay anyone outside Telegram.</small><button class="act gold" id="starsMatchBtn">⭐ Play 10 Stars Match — Winner Gets 18 ⭐</button><div class="starsGrid"><div class="starItem"><b>🔐 Private Room</b><span>⭐ 25–100</span></div><div class="starItem"><b>🚀 2x Booster</b><span>⭐ 50</span></div><div class="starItem"><b>🎲 Extra Dice</b><span>⭐ 25</span></div><div class="starItem"><b>👑 VIP Badge</b><span>⭐ 100</span></div></div><button class="act ghost" id="starsRoomBtn">⭐ Create a Stars Private Room</button><button class="act ghost starBuy" data-item="2x Coin Booster" data-price="50">⭐ View Stars Boosters</button></div>
+<div class="card freeCard"><b>🆓 FREE HUMAN MATCH — NO STARS</b><h2>Watch 2 Ads = 1 Free Match</h2><div class="starsFlow"><span>📺 Ad 1</span><i>+</i><span>📺 Ad 2</span><i>=</i><span>🎮 1 Free Human Match</span></div><p><small><b>Both players watch 2 ads each to enter. No Telegram Stars for either player — no Stars entry, no Stars prize, no house fee.</b> Winner gets 🏆 + 100 coins (game points only). This is completely separate from the ⭐ Stars Match above, which needs no ads.</small></p><div class="adDots"><div class="adDot" id="adDot1">📺 Ad 1</div><div class="adDot" id="adDot2">📺 Ad 2</div></div><p><b id="adStatus">Ads watched: 0 / 2 • Free matches ready: 0</b></p><button class="act" id="watchAdBtn">📺 Watch Ad 1 of 2</button><button class="act gold" id="freeHumanBtn" disabled>🎮 Start Free Human Match (watch 2 ads first)</button><p><small><b>How ad money works:</b> when a real rewarded-ad network is connected, advertisers pay for completed ad views and the game owner may receive a share. The amount depends on the ad provider, country, how many ads are available and valid completed views — <b>no ad income amount is promised or guaranteed</b>. Players do not earn cash or Stars from ads; ads only unlock the free match. Never use fake views or bots — that can get the ad account banned.</small></p><small><b>Live Beta:</b> the ad slot below is a placeholder — no real ad plays and no ad revenue is earned yet. Human matchmaking is also being connected, so an AI Player fills in as opponent for now.</small></div>
 <div class="card"><b>🎮 Choose a game</b><div class="grid" style="margin-top:10px">
 <div class="game sel" data-g="ludo"><span>🎲</span>Ludo</div><div class="game" data-g="snake"><span>🐍</span>Snake</div><div class="game" data-g="chess"><span>♟️</span>Chess</div></div>
 <p><b>⭐ Stars Match entry (each player)</b></p><div class="chips" id="stakes"></div>
@@ -74,14 +75,16 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1p
 <small>Live global leaderboard — every player's coins appear here.</small></div>
 <div class="card"><b>📜 My Matches</b><div class="log" id="history"></div></div></section>
 
-<div class="card warn"><small>⚠️ <b>Live Beta — please read:</b> coins are game points only. <b>No real-money gambling, crypto, cash prizes or earnings are promised.</b> Telegram Stars Match: both players enter ⭐10, winner gets ⭐18, house fee ⭐2, and a draw refunds ⭐10 to both players. Live Beta: no Stars are charged or paid out yet until Telegram's official Stars checkout is connected. If you resign or disconnect during a Stars Match, there is no refund — your opponent is the winner (⭐18, house ⭐2), so play carefully. Anyone asking for a seed phrase, OTP, password or payment outside Telegram is a scammer.</small></div>
+<div class="card warn"><small>⚠️ <b>Live Beta — please read:</b> coins are game points only. <b>No real-money gambling, crypto, cash prizes or earnings are promised.</b> Telegram Stars Match: both players enter ⭐10, winner gets ⭐18, house fee ⭐2, and a draw refunds ⭐10 to both players. Live Beta: no Stars are charged or paid out yet until Telegram's official Stars checkout is connected. If you resign or disconnect during a Stars Match, there is no refund — your opponent is the winner (⭐18, house ⭐2), so play carefully. Free Human Match is separate: both players watch 2 ads each, no Stars entry or prize for either player, and ad income (once a real ad network is connected) is not promised or guaranteed. Anyone asking for a seed phrase, OTP, password or payment outside Telegram is a scammer.</small></div>
 
+<div class="adModal hidden" id="adModal"><div class="adBox"><b id="adTitle">📺 Ad 1 of 2</b><div class="adScreen">📺<small>Rewarded Ad Placeholder</small><small id="adCount">4</small></div><div class="adBar"><i id="adBarFill"></i></div><p><small>Live Beta placeholder: a real rewarded-ad network is being connected. No real ad is playing and no ad revenue is earned from this placeholder. Watch till the end to count this ad.</small></p><button class="act ghost" id="adCancel">✕ Close (ad will not count)</button></div></div>
 <nav class="nav"><button data-t="play" class="sel"><span>🎮</span>Play</button><button data-t="room"><span>⭐</span>Stars Room</button><button data-t="board"><span>🏆</span>Leaderboard</button></nav>
 
 <script>
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
 const $=id=>document.getElementById(id);
 let S=JSON.parse(localStorage.getItem('ludoGlobal')||localStorage.getItem('arena')||'{"coins":1000,"won":0,"lost":0,"draw":0,"history":[]}');
+S.adProgress=S.adProgress||0;S.adCredits=S.adCredits||0;S.history=S.history||[];
 let game='ludo',stake=10,roomStars=50,match=null,stream=null,micOn=true;
 const save=()=>{localStorage.setItem('ludoGlobal',JSON.stringify(S));$('coins').textContent=S.coins.toLocaleString();renderLB();sbQueue(2000)};
 
@@ -121,24 +124,26 @@ pot();
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');['play','room','board'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.t))});
 function drawIdle(){if(game==='snake')drawSnake([1,1]);else if(game==='ludo')drawLudo();else drawChess(initChess(),null,[])}
 /* ---------- match engine ---------- */
-$('start').onclick=()=>startMatch(stake);$('free').onclick=()=>startMatch(0);
-function startMatch(st){
- if(match)return alert('Finish your current match first');
+$('start').onclick=()=>startMatch(stake,'stars');$('free').onclick=()=>startMatch(0,'practice');
+function startMatch(st,mode){
+ if(match){alert('Finish your current match first');return false}
+ mode=mode||(st?'stars':'practice');
  /* Live Beta: Stars entry is shown/recorded only — no Stars charged until official Telegram checkout is connected. Coins are not deducted for a Stars Match. */
- match={game,stake:st,turn:'you',over:false,pos:[game==='snake'?1:0,game==='snake'?1:0],board:initChess(),sel:null,ludo:game==='ludo'?newLudo():null};
+ match={game,stake:st,mode:mode,turn:'you',over:false,pos:[game==='snake'?1:0,game==='snake'?1:0],board:initChess(),sel:null,ludo:game==='ludo'?newLudo():null};
  save();$('roll').disabled=game==='chess';$('resign').disabled=false;$('log').innerHTML='';
- log(st?('⭐ Stars Match start: '+game.toUpperCase()+' • You ⭐'+st+' + Opponent ⭐'+st+' = pot ⭐'+(st*2)+' • 🏆 winner gets ⭐'+Math.floor(st*2*.9)+', house fee ⭐'+(st*2-Math.floor(st*2*.9))+' • 🤝 draw = both refunded ⭐'+st+' • Live Beta: no Stars charged yet'):('Free Practice start: '+game.toUpperCase()+' • no Stars entry'));
+ log(mode==='ad-free'?('🆓 Free Human Match start: '+game.toUpperCase()+' • entry: 2 ads watched by each player • NO Stars for either player • winner gets 🏆 + 100 coins (game points only) • Live Beta: human matchmaking connecting, AI Player fills in'):st?('⭐ Stars Match start: '+game.toUpperCase()+' • You ⭐'+st+' + Opponent ⭐'+st+' = pot ⭐'+(st*2)+' • 🏆 winner gets ⭐'+Math.floor(st*2*.9)+', house fee ⭐'+(st*2-Math.floor(st*2*.9))+' • 🤝 draw = both refunded ⭐'+st+' • Live Beta: no Stars charged yet'):('Free Practice start: '+game.toUpperCase()+' • no Stars entry'));
  log('AI Manager: dice use fair random rolls and every move is recorded.');
- status(game==='chess'?'Your move — choose a white piece ♟️':game==='ludo'?'You are Red 🔴 — roll the dice; roll a 6 to leave base':'Your turn — roll the dice 🎲');showDice(0);drawIdle();
+ status(game==='chess'?'Your move — choose a white piece ♟️':game==='ludo'?'You are Red 🔴 — roll the dice; roll a 6 to leave base':'Your turn — roll the dice 🎲');showDice(0);drawIdle();return true;
 }
 function settle(result,why){
  if(!match||match.over)return;match.over=true;let st=match.stake,win=Math.floor(st*2*.9);
- if(result==='win'){S.won++;status(st?'🏆 You win! Winner payout ⭐'+win+' (Live Beta — no Stars charged/paid yet)':'🏆 You win!')}else if(result==='lose'){S.lost++;status(st?'😢 Opponent wins ⭐'+win+' • house fee ⭐'+(st*2-win):'😢 Opponent wins.')}else{S.draw++;status(st?'🤝 Draw! Both players refunded ⭐'+st+' each • house fee ⭐0':'🤝 Draw!')}
- log('Result: '+result+' — '+why+(st?(result==='draw'?' • 🤝 draw refund: ⭐'+st+' to both players, house fee ⭐0':' • 🏆 winner payout ⭐'+win+', house fee ⭐'+(st*2-win))+' • Live Beta: no Stars charged/paid yet':' • free practice'));
- S.history.unshift(new Date().toLocaleString()+' • '+match.game+(st?' • ⭐'+st+' vs ⭐'+st+' • winner ⭐'+win:' • free')+' • '+result);S.history=S.history.slice(0,20);
+ let adFree=match.mode==='ad-free';
+ if(result==='win'){S.won++;if(adFree)S.coins+=100;status(adFree?'🏆 You win the Free Human Match! +100 coins (game points only, no Stars)':st?'🏆 You win! Winner payout ⭐'+win+' (Live Beta — no Stars charged/paid yet)':'🏆 You win!')}else if(result==='lose'){S.lost++;status(adFree?'😢 Opponent wins the Free Human Match — no Stars lost':st?'😢 Opponent wins ⭐'+win+' • house fee ⭐'+(st*2-win):'😢 Opponent wins.')}else{S.draw++;status(adFree?'🤝 Draw! No Stars for either player':st?'🤝 Draw! Both players refunded ⭐'+st+' each • house fee ⭐0':'🤝 Draw!')}
+ log('Result: '+result+' — '+why+(adFree?' • 🆓 Free Human Match (2 ads each) • no Stars for either player'+(result==='win'?' • +100 coins game points':''):st?(result==='draw'?' • 🤝 draw refund: ⭐'+st+' to both players, house fee ⭐0':' • 🏆 winner payout ⭐'+win+', house fee ⭐'+(st*2-win))+' • Live Beta: no Stars charged/paid yet':' • free practice'));
+ S.history.unshift(new Date().toLocaleString()+' • '+match.game+(adFree?' • Free Human (2 ads, no Stars)':st?' • ⭐'+st+' vs ⭐'+st+' • winner ⭐'+win:' • free practice')+' • '+result);S.history=S.history.slice(0,20);
  match=null;$('roll').disabled=true;$('resign').disabled=true;save();tg?.HapticFeedback?.notificationOccurred(result==='win'?'success':'warning');
 }
-$('resign').onclick=()=>{if(confirm(match.stake?'If you resign or disconnect, there is no refund. Your opponent wins ⭐'+Math.floor(match.stake*2*.9)+' and the house fee is ⭐'+(match.stake*2-Math.floor(match.stake*2*.9))+'. Are you sure?':'Resign this free practice match?'))settle('lose','resign / disconnect — no refund')};
+$('resign').onclick=()=>{if(confirm(match.mode==='ad-free'?'Resign this Free Human Match? No Stars are at stake, but the free match (2 ads) will be used up.':match.stake?'If you resign or disconnect, there is no refund. Your opponent wins ⭐'+Math.floor(match.stake*2*.9)+' and the house fee is ⭐'+(match.stake*2-Math.floor(match.stake*2*.9))+'. Are you sure?':'Resign this free practice match?'))settle('lose','resign / disconnect — no refund')};
 $('roll').onclick=()=>{if(!match)return;if(match.game==='ludo')return ludoRoll();if(match.turn!=='you')return;rollFor(0);if(match&&match.turn==='ai')setTimeout(()=>match&&rollFor(1),900)};
 function rollFor(who){
  let d=1+Math.floor(Math.random()*6);$('dice').textContent=diceFace[d];tg?.HapticFeedback?.impactOccurred('medium');
@@ -312,8 +317,41 @@ $('cam').onclick=async()=>{try{if(stream){stream.getTracks().forEach(t=>t.stop()
  stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$('myVideo').srcObject=stream;$('myFace').style.display='none';$('cam').textContent='📷 Turn Camera Off'}catch(e){alert('Camera permission was not granted. Please allow it in your browser or Telegram settings.')}};
 $('mic').onclick=()=>{micOn=!micOn;if(stream)stream.getAudioTracks().forEach(t=>t.enabled=micOn);$('mic').textContent='🎙️ Mic: '+(micOn?'On':'Off')};
 $('starsRoomBtn').onclick=()=>document.querySelector('[data-t="room"]').click();
-$('starsMatchBtn').onclick=()=>{stake=10;document.querySelectorAll('#stakes .chip').forEach((x,i)=>x.classList.toggle('sel',i===0));pot();startMatch(10);$('matchCard').scrollIntoView({behavior:'smooth'})};
+$('starsMatchBtn').onclick=()=>{stake=10;document.querySelectorAll('#stakes .chip').forEach((x,i)=>x.classList.toggle('sel',i===0));pot();startMatch(10,'stars');$('matchCard').scrollIntoView({behavior:'smooth'})};
 document.querySelectorAll('.starBuy').forEach(b=>b.onclick=()=>alert('⭐ '+b.dataset.item+' — '+b.dataset.price+' Telegram Stars\n\nLive Beta: official Telegram Stars checkout is being connected. No Stars have been charged. Never pay anyone outside Telegram.'));
+/* ---------- Free Human Match: watch 2 ads = 1 free match (placeholder) ---------- */
+let adTimer=null,adShowing=false;
+function renderAds(){
+ $('adDot1').classList.toggle('done',S.adProgress>=1||S.adCredits>0);
+ $('adDot2').classList.toggle('done',S.adCredits>0);
+ $('adStatus').textContent='Ads watched: '+S.adProgress+' / 2 • Free matches ready: '+S.adCredits;
+ $('watchAdBtn').textContent='📺 Watch Ad '+(S.adProgress+1)+' of 2';
+ $('freeHumanBtn').disabled=S.adCredits<1;
+ $('freeHumanBtn').textContent=S.adCredits>=1?'🎮 Start Free Human Match — No Stars ('+S.adCredits+' ready)':'🎮 Start Free Human Match (watch 2 ads first)';
+}
+function closeAd(){clearInterval(adTimer);adTimer=null;adShowing=false;$('adModal').classList.add('hidden')}
+$('watchAdBtn').onclick=()=>{
+ if(adShowing)return;if(match)return alert('Finish your current match first');
+ adShowing=true;let total=4000,left=total;
+ $('adTitle').textContent='📺 Ad '+(S.adProgress+1)+' of 2 — watch till the end';
+ $('adModal').classList.remove('hidden');
+ const tick=()=>{$('adCount').textContent=Math.ceil(left/1000);$('adBarFill').style.width=((total-left)/total*100)+'%'};
+ tick();
+ adTimer=setInterval(()=>{left-=100;if(left>0)return tick();
+  closeAd();S.adProgress++;
+  if(S.adProgress>=2){S.adProgress=0;S.adCredits++;save();renderAds();
+   status('🎉 2 ads complete! 1 Free Human Match unlocked — no Stars needed. Press Start Free Human Match 👆');
+   alert('🎉 2 ads complete!\n\n1 Free Human Match unlocked. No Telegram Stars for either player.')}
+  else{save();renderAds();status('✅ Ad 1 of 2 complete — watch 1 more ad to unlock your Free Human Match 📺')}
+ },100);
+};
+$('adCancel').onclick=()=>{closeAd();status('Ad closed early — it did not count. Ads watched: '+S.adProgress+' / 2')};
+$('freeHumanBtn').onclick=()=>{
+ if(match)return alert('Finish your current match first');
+ if(S.adCredits<1)return alert('Watch 2 ads first to unlock 1 Free Human Match 📺📺');
+ if(startMatch(0,'ad-free')){S.adCredits--;save();renderAds();$('matchCard').scrollIntoView({behavior:'smooth'})}
+};
+renderAds();
 /* ---------- leaderboard ---------- */
 function renderLB(){let name=tg?.initDataUnsafe?.user?.first_name||'You';
  if(sbRows&&sbRows.length){$('lb').innerHTML=sbRows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+escHtml(r.username||'Player')+(r.player_id===sbPlayerId?' (You)':'')+'</td><td>'+(r.wins||0)+'</td><td>—</td><td>🪙'+(+r.score||0).toLocaleString()+'</td></tr>').join('')}
