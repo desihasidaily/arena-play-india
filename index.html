@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>ArenaPlay — Ludo • Snake • Chess</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#7c3aed55,transparent),linear-gradient(160deg,#070b1d,#141038 55%,#2a0a3a);color:#fff;min-height:100vh;padding:14px 14px 92px}
+h1{margin:4px 0;font-size:30px}.sub{opacity:.82;font-size:13px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.wallet{background:linear-gradient(135deg,#f59e0b,#f97316);color:#1a1000;font-weight:900;border-radius:99px;padding:9px 14px;box-shadow:0 8px 24px #f59e0b55}
+.card{background:#ffffff12;border:1px solid #ffffff22;border-radius:20px;padding:16px;margin:14px auto;max-width:560px;backdrop-filter:blur(8px);box-shadow:0 14px 34px #0006}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.game{border:2px solid transparent;background:#ffffff14;border-radius:18px;padding:16px 6px;text-align:center;cursor:pointer;font-weight:800}.game.sel{border-color:#fbbf24;background:#f59e0b2a}.game span{font-size:38px;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:99px;padding:9px 14px;font-weight:800;cursor:pointer}.chip.sel{background:#f59e0b;color:#1a1000}
+button.act{width:100%;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:16px;cursor:pointer;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;margin-top:10px}button.gold{background:linear-gradient(135deg,#fbbf24,#f97316);color:#1a1000}button.ghost{background:#ffffff1c;color:#fff}button:disabled{opacity:.45}
+.pot{display:flex;justify-content:space-between;text-align:center;margin:10px 0}.pot b{font-size:22px;display:block}.pot small{opacity:.75}
+#boardWrap{max-width:460px;margin:auto}.snake{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}.cell{aspect-ratio:1;border-radius:6px;background:#ffffff14;display:flex;align-items:center;justify-content:center;font-size:10px;position:relative}.cell:nth-child(odd){background:#ffffff22}.tok{font-size:17px;filter:drop-shadow(0 2px 3px #000)}
+.ludoTrack{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.lt{aspect-ratio:1;border-radius:8px;background:#ffffff16;display:flex;align-items:center;justify-content:center;font-size:15px}.lt.safe{background:#22c55e44}.lt.home{background:#f59e0b66}
+.chess{display:grid;grid-template-columns:repeat(8,1fr);border:4px solid #92400e;border-radius:10px;overflow:hidden}.sq{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,8vw,40px);cursor:pointer}.sq.l{background:#f0d9b5}.sq.d{background:#b58863}.sq.sel{outline:4px solid #22c55e;outline-offset:-4px}.sq.hint{box-shadow:inset 0 0 0 4px #22c55e88}
+.dice{font-size:64px;text-align:center;line-height:1}.status{text-align:center;font-weight:800;min-height:24px;margin:8px}.log{background:#0007;border-radius:12px;padding:10px;font-size:12px;max-height:130px;overflow:auto;text-align:left}.log div{margin:4px 0;opacity:.92}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vid{aspect-ratio:3/4;background:linear-gradient(160deg,#1e293b,#312e81);border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;font-size:54px}.vid video{width:100%;height:100%;object-fit:cover}.vid label{position:absolute;left:8px;bottom:8px;background:#000a;padding:4px 9px;border-radius:99px;font-size:12px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid #ffffff1c;text-align:left}.nav{position:fixed;left:0;right:0;bottom:0;background:#0b1026f2;border-top:1px solid #ffffff22;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}.nav button{background:none;border:0;color:#cbd5e1;font-weight:800;font-size:12px;cursor:pointer}.nav button.sel{color:#fbbf24}.nav span{display:block;font-size:21px}
+small{opacity:.8;line-height:1.55}.warn{border-color:#f59e0b88;background:#f59e0b18}.hidden{display:none}input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0006;color:#fff;margin-top:8px}
+</style></head><body>
+<div class="top"><div><h1>🏟️ ArenaPlay</h1><div class="sub">Ludo • Snake & Ladder • Chess — doston ke saath khelo</div></div><div class="wallet">🪙 <span id="coins">0</span></div></div>
+
+<section id="tab-play">
+<div class="card"><b>🎮 Game chuno</b><div class="grid" style="margin-top:10px">
+<div class="game sel" data-g="ludo"><span>🎲</span>Ludo</div><div class="game" data-g="snake"><span>🐍</span>Snake</div><div class="game" data-g="chess"><span>♟️</span>Chess</div></div>
+<p><b>Demo stake (game coins)</b></p><div class="chips" id="stakes"></div>
+<div class="pot"><div><b id="pStake">10</b><small>Tum</small></div><div><b id="pPot">20</b><small>Total pot</small></div><div><b id="pWin">18</b><small>Winner ko</small></div><div><b id="pHouse">2</b><small>Arena fee</small></div></div>
+<small>Example: dono 10-10 lagaye → pot 20 → winner ko <b>18</b>, arena fee <b>2</b>. Draw ho toh dono ko poora stake refund, arena fee 0.</small>
+<button class="act gold" id="start">▶️ AI Opponent ke saath Match Start</button>
+<button class="act ghost" id="free">🆓 Free Practice (bina stake)</button></div>
+
+<div class="card" id="matchCard"><div class="status" id="status">Match start karo 👆</div><div id="boardWrap"></div>
+<div class="dice" id="dice">🎲</div><button class="act" id="roll" disabled>🎲 Dice Roll Karo</button>
+<button class="act ghost" id="resign" disabled>🏳️ Resign / Match Chhodo</button>
+<p><b>🤖 AI Match Manager</b></p><div class="log" id="log"></div></div>
+</section>
+
+<section id="tab-room" class="hidden">
+<div class="card"><b>📹 Video Call Room</b><div class="videos" style="margin-top:12px">
+<div class="vid"><span id="oppFace">🦫</span><label>Opponent • AI Demo</label></div>
+<div class="vid"><video id="myVideo" autoplay muted playsinline></video><span id="myFace">😎</span><label>Tum</label></div></div>
+<button class="act" id="cam">📷 Camera On Karo</button><button class="act ghost" id="mic">🎙️ Mic: On</button>
+<small>Ye WebRTC-ready UI hai. Asli dost ke saath video call ke liye signaling server lagega; abhi sirf tumhara camera preview chalega, koi recording nahi hoti.</small></div>
+
+<div class="card"><b>⭐ Private Room (Stars)</b><p><small>Private room me sirf invite wale dost, video call + chat. Isme arena betting fee nahi — sirf room ke Stars lagenge.</small></p>
+<div class="chips" id="roomPrices"></div><button class="act gold" id="makeRoom">⭐ Private Room Banao</button>
+<input id="joinCode" placeholder="Room code daalo (jaise ARENA-1234)"><button class="act ghost" id="joinRoom">Room Join Karo</button>
+<div class="status" id="roomStatus"></div></div>
+</section>
+
+<section id="tab-board" class="hidden"><div class="card"><b>🏆 Leaderboard</b><table><thead><tr><th>#</th><th>Player</th><th>Won</th><th>Lost</th><th>Coins</th></tr></thead><tbody id="lb"></tbody></table>
+<small>Abhi leaderboard is device par hai. Sab players ka real leaderboard backend se ayega.</small></div>
+<div class="card"><b>📜 Mere Matches</b><div class="log" id="history"></div></div></section>
+
+<div class="card warn"><small>⚠️ <b>Important:</b> Ye demo hai — coins sirf game points hain. <b>Real paisa, crypto ya gambling nahi hai</b>, Stars bhi abhi charge nahi hote. Asli paiso wali betting ke liye legal permission, age/identity check aur secure server zaroori hai. Match beech me net jaane par refund policy real version me pehle se saaf likhi jayegi — abhi demo me resign/disconnect par stake opponent ko jata hai, isliye dhyan se khelo. Seed phrase / OTP / password maangne wala scammer hai.</small></div>
+
+<nav class="nav"><button data-t="play" class="sel"><span>🎮</span>Play</button><button data-t="room"><span>📹</span>Room</button><button data-t="board"><span>🏆</span>Leaderboard</button></nav>
+
+<script>
+const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+const $=id=>document.getElementById(id);
+let S=JSON.parse(localStorage.getItem('arena')||'{"coins":1000,"won":0,"lost":0,"draw":0,"history":[]}');
+let game='ludo',stake=10,roomStars=50,match=null,stream=null,micOn=true;
+const save=()=>{localStorage.setItem('arena',JSON.stringify(S));$('coins').textContent=S.coins.toLocaleString();renderLB()};
+const log=m=>{let d=document.createElement('div');d.textContent='• '+m;$('log').prepend(d)};
+const status=m=>$('status').textContent=m;
+const diceFace=['','⚀','⚁','⚂','⚃','⚄','⚅'];
+document.querySelectorAll('.game').forEach(e=>e.onclick=()=>{document.querySelectorAll('.game').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');game=e.dataset.g;status(e.textContent.trim()+' selected');drawIdle()});
+[0,10,25,50,100,250].forEach(v=>{let b=document.createElement('button');b.className='chip'+(v===10?' sel':'');b.textContent=v===0?'Free':v+' 🪙';b.onclick=()=>{stake=v;document.querySelectorAll('#stakes .chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pot()};$('stakes').appendChild(b)});
+function pot(){$('pStake').textContent=stake;$('pPot').textContent=stake*2;$('pWin').textContent=Math.floor(stake*2*.9);$('pHouse').textContent=stake*2-Math.floor(stake*2*.9)}
+pot();
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');['play','room','board'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.t))});
+function drawIdle(){if(game==='snake')drawSnake([1,1]);else if(game==='ludo')drawLudo([0,0]);else drawChess(initChess(),null,[])}
+/* ---------- match engine ---------- */
+$('start').onclick=()=>startMatch(stake);$('free').onclick=()=>startMatch(0);
+function startMatch(st){
+ if(match)return alert('Pehle chal raha match khatam karo');
+ if(S.coins<st)return alert('Coins kam hain! Free practice khelo.');
+ S.coins-=st;match={game,stake:st,turn:'you',over:false,pos:[game==='snake'?1:0,game==='snake'?1:0],board:initChess(),sel:null};
+ save();$('roll').disabled=game==='chess';$('resign').disabled=false;$('log').innerHTML='';
+ log('Match start: '+game.toUpperCase()+' • stake '+st+' + '+st+' = pot '+(st*2)+' • winner '+(st?Math.floor(st*2*.9):0)+', arena fee '+(st?st*2-Math.floor(st*2*.9):0));
+ log('AI Manager: dice fair RNG se ayega, har move record hoga.');
+ status(game==='chess'?'Tumhari chaal — safed mohra chuno ♟️':'Tumhari baari — dice roll karo 🎲');drawIdle();
+}
+function settle(result,why){
+ if(!match||match.over)return;match.over=true;let st=match.stake,win=Math.floor(st*2*.9);
+ if(result==='win'){S.coins+=win;S.won++;status('🏆 Tum jeete! +'+win+' coins')}else if(result==='lose'){S.lost++;status('😢 Opponent jeeta. Stake gaya.')}else{S.coins+=st;S.draw++;status('🤝 Draw! Stake '+st+' refund ho gaya')}
+ log('Result: '+result+' — '+why+(result==='draw'?' • refund '+st:' • winner payout '+win+', arena fee '+(st*2-win)));
+ S.history.unshift(new Date().toLocaleString()+' • '+match.game+' • stake '+st+' • '+result);S.history=S.history.slice(0,20);
+ match=null;$('roll').disabled=true;$('resign').disabled=true;save();tg?.HapticFeedback?.notificationOccurred(result==='win'?'success':'warning');
+}
+$('resign').onclick=()=>{if(confirm('Resign karne par stake opponent ko jayega. Pakka?'))settle('lose','resign / disconnect — no refund policy (demo)')};
+$('roll').onclick=()=>{if(!match||match.turn!=='you')return;rollFor(0);if(match&&match.turn==='ai')setTimeout(()=>match&&rollFor(1),900)};
+function rollFor(who){
+ let d=1+Math.floor(Math.random()*6);$('dice').textContent=diceFace[d];tg?.HapticFeedback?.impactOccurred('medium');
+ if(match.game==='snake')moveSnake(who,d);else moveLudo(who,d);
+}
+/* ---------- snake ---------- */
+const jumps={4:25,13:46,33:49,42:63,50:69,62:81,74:92,27:5,40:3,43:18,54:31,66:45,76:58,89:53,95:75,99:41};
+function drawSnake(pos){let h='<div class="snake">';for(let r=9;r>=0;r--)for(let c=0;c<10;c++){let n=r*10+(r%2?10-c:c+1);let t=(pos[0]===n?'🔴':'')+(pos[1]===n?'🔵':'');let j=jumps[n]?(jumps[n]>n?'🪜':'🐍'):'';h+='<div class="cell">'+(t?'<span class="tok">'+t+'</span>':(j||n))+'</div>'} $('boardWrap').innerHTML=h+'</div><div class="status">🔴 Tum: '+pos[0]+' &nbsp; 🔵 AI: '+pos[1]+'</div>'}
+function moveSnake(who,d){let p=match.pos;p[who]+=d;if(p[who]>100)p[who]=100-(p[who]-100);log((who?'AI':'Tum')+' ne '+d+' roll kiya → '+p[who]);
+ if(jumps[p[who]]){log(jumps[p[who]]>p[who]?'🪜 Seedhi!':'🐍 Saanp kaat gaya!');p[who]=jumps[p[who]]}drawSnake(p);
+ if(p[who]===100)return settle(who?'lose':'win','100 par pahuncha');
+ match.turn=who?'you':'ai';status(who?'Tumhari baari 🎲':'AI ki baari…');$('roll').disabled=!!who;
+ if(d===6&&!who){match.turn='you';$('roll').disabled=false;status('6 aya! Ek aur baari 🎉')}
+}
+/* ---------- ludo (simplified race) ---------- */
+function drawLudo(pos){let h='<div class="ludoTrack">';for(let i=0;i<50;i++){let cls=[0,8,13,21,26,34,39,47].includes(i)?'safe':'';let t=(pos[0]===i?'🔴':'')+(pos[1]===i?'🔵':'');h+='<div class="lt '+cls+'">'+(t||(cls?'⭐':'·'))+'</div>'}$('boardWrap').innerHTML=h+'</div><div class="status">🔴 Tum: '+pos[0]+'/57 &nbsp; 🔵 AI: '+pos[1]+'/57<br><small>6 lane par token bahar, opponent par land = capture, ⭐ safe</small></div>'}
+function moveLudo(who,d){let p=match.pos;log((who?'AI':'Tum')+' ne '+d+' roll kiya');
+ if(p[who]===0&&d!==6){log('Token bahar lane ke liye 6 chahiye')}else{p[who]=Math.min(57,p[who]+d);
+  if(p[who]===p[1-who]&&p[who]<50&&![0,8,13,21,26,34,39,47].includes(p[who])){log('💥 Capture! Opponent ghar wapas');p[1-who]=0}}
+ drawLudo(p);if(p[who]>=57)return settle(who?'lose':'win','token home pahuncha');
+ if(d===6){status((who?'AI':'Tum')+' ko 6 — ek aur baari!');match.turn=who?'ai':'you';$('roll').disabled=!!who;if(who)setTimeout(()=>match&&rollFor(1),900);return}
+ match.turn=who?'you':'ai';status(who?'Tumhari baari 🎲':'AI ki baari…');$('roll').disabled=!!who;
+}
+/* ---------- chess (simplified) ---------- */
+const glyph={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const val={p:1,n:3,b:3,r:5,q:9,k:100};
+function initChess(){return 'rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR'.split('')}
+function moves(b,i){let pc=b[i];if(pc==='.')return[];let white=pc===pc.toUpperCase(),r=Math.floor(i/8),c=i%8,out=[],t=pc.toLowerCase();
+ const add=(rr,cc)=>{if(rr<0||rr>7||cc<0||cc>7)return false;let j=rr*8+cc;if(b[j]==='.'){out.push(j);return true}if((b[j]===b[j].toUpperCase())!==white)out.push(j);return false};
+ if(t==='p'){let dir=white?-1:1,start=white?6:1;if(b[(r+dir)*8+c]==='.'){out.push((r+dir)*8+c);if(r===start&&b[(r+2*dir)*8+c]==='.')out.push((r+2*dir)*8+c)}
+  [-1,1].forEach(dc=>{let rr=r+dir,cc=c+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&b[rr*8+cc]!=='.'&&(b[rr*8+cc]===b[rr*8+cc].toUpperCase())!==white)out.push(rr*8+cc)})}
+ else if(t==='n')[[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]].forEach(([dr,dc])=>add(r+dr,c+dc));
+ else if(t==='k')for(let dr=-1;dr<2;dr++)for(let dc=-1;dc<2;dc++)if(dr||dc)add(r+dr,c+dc);
+ else{let dirs=t==='r'?[[1,0],[-1,0],[0,1],[0,-1]]:t==='b'?[[1,1],[1,-1],[-1,1],[-1,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+  dirs.forEach(([dr,dc])=>{let rr=r+dr,cc=c+dc;while(add(rr,cc)){rr+=dr;cc+=dc}})}
+ return out}
+function drawChess(b,sel,hints){let h='<div class="chess">';for(let i=0;i<64;i++){let r=Math.floor(i/8),c=i%8;h+='<div class="sq '+((r+c)%2?'d':'l')+(i===sel?' sel':'')+(hints.includes(i)?' hint':'')+'" data-i="'+i+'">'+(b[i]==='.'?'':glyph[b[i]])+'</div>'}
+ $('boardWrap').innerHTML=h+'</div>';document.querySelectorAll('.sq').forEach(s=>s.onclick=()=>chessClick(+s.dataset.i))}
+function chessClick(i){if(!match||match.game!=='chess'||match.turn!=='you')return;let b=match.board;
+ if(match.sel!==null&&moves(b,match.sel).includes(i)){doChess(match.sel,i,0);return}
+ if(b[i]!=='.'&&b[i]===b[i].toUpperCase()){match.sel=i;drawChess(b,i,moves(b,i))}}
+function doChess(from,to,who){let b=match.board,captured=b[to];b[to]=b[from];b[from]='.';
+ if(b[to]==='P'&&to<8)b[to]='Q';if(b[to]==='p'&&to>55)b[to]='q';
+ log((who?'AI':'Tum')+': '+glyph[b[to]]+' chaal'+(captured!=='.'?' • '+glyph[captured]+' mara':''));
+ drawChess(b,null,[]);if(captured==='k')return settle('win','raja pakda');if(captured==='K')return settle('lose','raja pakda');
+ let legal=[];b.forEach((pc,i)=>{if(pc!=='.'&&(who?pc===pc.toUpperCase():pc!==pc.toUpperCase()))moves(b,i).forEach(j=>legal.push([i,j]))});
+ if(!legal.length)return settle('draw','koi chaal nahi bachi (stalemate)');
+ match.sel=null;match.turn=who?'you':'ai';status(who?'Tumhari chaal ♟️':'AI soch raha hai…');
+ if(!who)setTimeout(aiChess,700)}
+function aiChess(){if(!match||match.game!=='chess')return;let b=match.board,opts=[];
+ b.forEach((pc,i)=>{if(pc!=='.'&&pc!==pc.toUpperCase())moves(b,i).forEach(j=>opts.push([i,j,(b[j]==='.'?0:val[b[j].toLowerCase()]*10)+Math.random()*3]))});
+ opts.sort((a,b2)=>b2[2]-a[2]);if(opts.length)doChess(opts[0][0],opts[0][1],1)}
+/* ---------- room / video ---------- */
+[25,50,100].forEach(v=>{let b=document.createElement('button');b.className='chip'+(v===50?' sel':'');b.textContent='⭐ '+v;b.onclick=()=>{roomStars=v;document.querySelectorAll('#roomPrices .chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};$('roomPrices').appendChild(b)});
+$('makeRoom').onclick=()=>{let code='ARENA-'+Math.floor(1000+Math.random()*9000);$('roomStatus').textContent='✅ Room ready: '+code+' • ⭐'+roomStars+' (demo — Stars charge nahi hue)';log('Private room '+code+' bana (demo)')};
+$('joinRoom').onclick=()=>{$('roomStatus').textContent=$('joinCode').value.trim()?'✅ Room join request bheji: '+$('joinCode').value.trim()+' (demo)':'Pehle room code daalo'};
+$('cam').onclick=async()=>{try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('myVideo').srcObject=null;$('myFace').style.display='';$('cam').textContent='📷 Camera On Karo';return}
+ stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$('myVideo').srcObject=stream;$('myFace').style.display='none';$('cam').textContent='📷 Camera Band Karo'}catch(e){alert('Camera permission nahi mili. Browser/Telegram settings me allow karo.')}};
+$('mic').onclick=()=>{micOn=!micOn;if(stream)stream.getAudioTracks().forEach(t=>t.enabled=micOn);$('mic').textContent='🎙️ Mic: '+(micOn?'On':'Off')};
+/* ---------- leaderboard ---------- */
+function renderLB(){let name=tg?.initDataUnsafe?.user?.first_name||'Tum';
+ let rows=[[name,S.won,S.lost,S.coins],['CapyKing',42,18,12400],['LudoQueen',37,21,9800],['ChessTiger',29,25,7600],['SnakeStar',18,30,4300]].sort((a,b)=>b[3]-a[3]);
+ $('lb').innerHTML=rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>🪙'+r[3].toLocaleString()+'</td></tr>').join('');
+ $('history').innerHTML=S.history.length?S.history.map(h=>'<div>• '+h+'</div>').join(''):'<div>Abhi koi match nahi khela</div>'}
+drawIdle();save();
+</script></body></html>
