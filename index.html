@@ -123,7 +123,7 @@ pot();
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');['play','room','board'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.t))});
 function drawIdle(){if(game==='snake')drawSnake([1,1]);else if(game==='ludo')drawLudo();else drawChess(initChess(),null,[])}
 /* ---------- match engine ---------- */
-$('start').onclick=()=>startMatch(stake,'stars');$('free').onclick=()=>startMatch(0,'practice');
+$('start').onclick=()=>startMatchWithAd(stake,'stars');$('free').onclick=()=>startMatchWithAd(0,'practice');
 function startMatch(st,mode){
  if(match){alert('Finish your current match first');return false}
  mode=mode||(st?'stars':'practice');
@@ -316,8 +316,21 @@ $('cam').onclick=async()=>{try{if(stream){stream.getTracks().forEach(t=>t.stop()
  stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$('myVideo').srcObject=stream;$('myFace').style.display='none';$('cam').textContent='📷 Turn Camera Off'}catch(e){alert('Camera permission was not granted. Please allow it in your browser or Telegram settings.')}};
 $('mic').onclick=()=>{micOn=!micOn;if(stream)stream.getAudioTracks().forEach(t=>t.enabled=micOn);$('mic').textContent='🎙️ Mic: '+(micOn?'On':'Off')};
 $('starsRoomBtn').onclick=()=>document.querySelector('[data-t="room"]').click();
-$('starsMatchBtn').onclick=()=>{stake=10;document.querySelectorAll('#stakes .chip').forEach((x,i)=>x.classList.toggle('sel',i===0));pot();startMatch(10,'stars');$('matchCard').scrollIntoView({behavior:'smooth'})};
+$('starsMatchBtn').onclick=()=>{stake=10;document.querySelectorAll('#stakes .chip').forEach((x,i)=>x.classList.toggle('sel',i===0));pot();startMatchWithAd(10,'stars',()=>$('matchCard').scrollIntoView({behavior:'smooth'}))};
 document.querySelectorAll('.starBuy').forEach(b=>b.onclick=()=>alert('⭐ '+b.dataset.item+' — '+b.dataset.price+' Telegram Stars\n\nLive Beta: official Telegram Stars checkout is being connected. No Stars have been charged. Never pay anyone outside Telegram.'));
+/* one interstitial ad at match start */
+let startAdShowing=false,startAdController=null;
+async function startMatchWithAd(st,mode,cb){
+ if(match){alert('Finish your current match first');if(cb)cb(false);return}
+ if(startAdShowing)return;
+ startAdShowing=true;status('📺 One quick ad, then your game starts…');
+ try{
+  if(!startAdController&&window.Adsgram&&typeof window.Adsgram.init==='function')startAdController=window.Adsgram.init({blockId:'int-67179'});
+  if(startAdController)await startAdController.show();
+ }catch(e){/* no ad available: start anyway */}
+ startAdShowing=false;
+ const ok=startMatch(st,mode);if(cb)cb(ok);
+}
 /* ---------- Free Human Match: watch 2 AdsGram rewarded ads = 1 free match ---------- */
 let adShowing=false,adController=null;
 function getAdController(){
@@ -353,7 +366,7 @@ $('watchAdBtn').onclick=async()=>{
 $('freeHumanBtn').onclick=()=>{
  if(match)return alert('Finish your current match first');
  if(S.adCredits<1)return alert('Watch 2 ads first to unlock 1 Free Human Match \ud83d\udcfa\ud83d\udcfa');
- if(startMatch(0,'ad-free')){S.adCredits--;save();renderAds();$('matchCard').scrollIntoView({behavior:'smooth'})}
+ startMatchWithAd(0,'ad-free',ok=>{if(ok){S.adCredits--;save();renderAds();$('matchCard').scrollIntoView({behavior:'smooth'})}})
 };
 renderAds();
 /* ---------- leaderboard ---------- */
