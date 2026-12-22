@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Ludo Global — Ludo • Snake &amp; Ladder • Chess</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Ludo Global — Live Beta • Ludo • Snake &amp; Ladder • Chess</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#7c3aed55,transparent),linear-gradient(160deg,#070b1d,#141038 55%,#2a0a3a);color:#fff;min-height:100vh;padding:14px 14px 92px}
 h1{margin:4px 0;font-size:30px}.sub{opacity:.82;font-size:13px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.wallet{background:linear-gradient(135deg,#f59e0b,#f97316);color:#1a1000;font-weight:900;border-radius:99px;padding:9px 14px;box-shadow:0 8px 24px #f59e0b55}
 .card{background:#ffffff12;border:1px solid #ffffff22;border-radius:20px;padding:16px;margin:14px auto;max-width:560px;backdrop-filter:blur(8px);box-shadow:0 14px 34px #0006}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.game{border:2px solid transparent;background:#ffffff14;border-radius:18px;padding:16px 6px;text-align:center;cursor:pointer;font-weight:800}.game.sel{border-color:#fbbf24;background:#f59e0b2a}.game span{font-size:38px;display:block}
@@ -37,45 +37,46 @@ button.act{width:100%;border:0;border-radius:14px;padding:14px;font-weight:900;f
 .dice{font-size:64px;text-align:center;line-height:1}.status{text-align:center;font-weight:800;min-height:24px;margin:8px}.log{background:#0007;border-radius:12px;padding:10px;font-size:12px;max-height:130px;overflow:auto;text-align:left}.log div{margin:4px 0;opacity:.92}
 .videos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vid{aspect-ratio:3/4;background:linear-gradient(160deg,#1e293b,#312e81);border-radius:18px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;font-size:54px}.vid video{width:100%;height:100%;object-fit:cover}.vid label{position:absolute;left:8px;bottom:8px;background:#000a;padding:4px 9px;border-radius:99px;font-size:12px}
 table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid #ffffff1c;text-align:left}.nav{position:fixed;left:0;right:0;bottom:0;background:#0b1026f2;border-top:1px solid #ffffff22;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}.nav button{background:none;border:0;color:#cbd5e1;font-weight:800;font-size:12px;cursor:pointer}.nav button.sel{color:#fbbf24}.nav span{display:block;font-size:21px}
-small{opacity:.8;line-height:1.55}.warn{border-color:#f59e0b88;background:#f59e0b18}.hidden{display:none}input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0006;color:#fff;margin-top:8px}
+.liveBadge{display:inline-block;background:#22c55e;color:#04150a;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:99px;padding:3px 9px;vertical-align:middle}.starsCard{border:2px solid #fbbf24;background:linear-gradient(145deg,#f59e0b33,#7c3aed33);box-shadow:0 16px 40px #f59e0b33}.starsGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.starItem{background:#0006;border:1px solid #fbbf2455;border-radius:14px;padding:12px;text-align:center}.starItem b{display:block;font-size:16px}.starItem span{color:#fde68a;font-weight:900}small{opacity:.8;line-height:1.55}.warn{border-color:#f59e0b88;background:#f59e0b18}.hidden{display:none}input{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0006;color:#fff;margin-top:8px}
 </style></head><body>
-<div class="top"><div><h1>🎲 Ludo Global</h1><div class="sub">Ludo • Snake & Ladder • Chess — doston ke saath khelo<br>👥 <span class="sbCount">…</span> players joined</div></div><div class="wallet">🪙 <span id="coins">0</span></div></div>
+<div class="top"><div><h1>🎲 Ludo Global <span class="liveBadge">LIVE BETA</span></h1><div class="sub">Ludo • Snake &amp; Ladder • Chess — play with friends<br>👥 <span class="sbCount">…</span> players joined</div></div><div class="wallet">🪙 <span id="coins">0</span></div></div>
 
 <section id="tab-play">
-<div class="card"><b>🎮 Game chuno</b><div class="grid" style="margin-top:10px">
+<div class="card starsCard"><b>⭐ TELEGRAM STARS ARENA</b><p><small><b>Private rooms, boosters and VIP perks use Telegram Stars.</b> Create an invite-only room, boost your coin rewards, or unlock VIP status.</small></p><div class="starsGrid"><div class="starItem"><b>🔐 Private Room</b><span>⭐ 25–100</span></div><div class="starItem"><b>🚀 2x Booster</b><span>⭐ 50</span></div><div class="starItem"><b>🎲 Extra Dice</b><span>⭐ 25</span></div><div class="starItem"><b>👑 VIP Badge</b><span>⭐ 100</span></div></div><small><b>Live Beta:</b> official Stars checkout is being connected. You only pay when Telegram shows its official payment sheet — never pay anyone outside Telegram. Stars buy in-game items only; no cash, crypto or earnings are promised.</small><button class="act gold" id="starsRoomBtn">⭐ Create a Stars Private Room</button><button class="act ghost starBuy" data-item="2x Coin Booster" data-price="50">⭐ View Stars Boosters</button></div>
+<div class="card"><b>🎮 Choose a game</b><div class="grid" style="margin-top:10px">
 <div class="game sel" data-g="ludo"><span>🎲</span>Ludo</div><div class="game" data-g="snake"><span>🐍</span>Snake</div><div class="game" data-g="chess"><span>♟️</span>Chess</div></div>
-<p><b>Demo stake (game coins)</b></p><div class="chips" id="stakes"></div>
-<div class="pot"><div><b id="pStake">10</b><small>Tum</small></div><div><b id="pPot">20</b><small>Total pot</small></div><div><b id="pWin">18</b><small>Winner ko</small></div><div><b id="pHouse">2</b><small>House fee</small></div></div>
-<small>Example: dono 10-10 lagaye → pot 20 → winner ko <b>18</b>, house fee <b>2</b>. Draw ho toh dono ko poora stake refund, house fee 0.</small>
-<button class="act gold" id="start">▶️ AI Opponent ke saath Match Start</button>
-<button class="act ghost" id="free">🆓 Free Practice (bina stake)</button></div>
+<p><b>Coin stake (game coins)</b></p><div class="chips" id="stakes"></div>
+<div class="pot"><div><b id="pStake">10</b><small>Your stake</small></div><div><b id="pPot">20</b><small>Total pot</small></div><div><b id="pWin">18</b><small>Winner gets</small></div><div><b id="pHouse">2</b><small>House fee</small></div></div>
+<small>Example: both players stake 10 → pot 20 → winner gets <b>18</b>, house fee <b>2</b>. On a draw, both stakes are fully refunded and the house fee is 0.</small>
+<button class="act gold" id="start">▶️ Start Match vs AI Opponent</button>
+<button class="act ghost" id="free">🆓 Free Practice (no stake)</button></div>
 
-<div class="card" id="matchCard"><div class="status" id="status">Match start karo 👆</div><div id="boardWrap"></div>
-<div class="dice" id="dice">🎲</div><button class="act" id="roll" disabled>🎲 Dice Roll Karo</button>
-<button class="act ghost" id="resign" disabled>🏳️ Resign / Match Chhodo</button>
+<div class="card" id="matchCard"><div class="status" id="status">Start a match 👆</div><div id="boardWrap"></div>
+<div class="dice" id="dice">🎲</div><button class="act" id="roll" disabled>🎲 Roll Dice</button>
+<button class="act ghost" id="resign" disabled>🏳️ Resign / Leave Match</button>
 <p><b>🤖 AI Match Manager</b></p><div class="log" id="log"></div></div>
 </section>
 
 <section id="tab-room" class="hidden">
-<div class="card"><b>📹 Video Call Room</b><div class="videos" style="margin-top:12px">
-<div class="vid"><span id="oppFace">🦫</span><label>Opponent • AI Demo</label></div>
-<div class="vid"><video id="myVideo" autoplay muted playsinline></video><span id="myFace">😎</span><label>Tum</label></div></div>
-<button class="act" id="cam">📷 Camera On Karo</button><button class="act ghost" id="mic">🎙️ Mic: On</button>
-<small>Ye WebRTC-ready UI hai. Asli dost ke saath video call ke liye signaling server lagega; abhi sirf tumhara camera preview chalega, koi recording nahi hoti.</small></div>
+<div class="card"><b>⭐ Stars Room &amp; Video Call</b><div class="videos" style="margin-top:12px">
+<div class="vid"><span id="oppFace">🦫</span><label>Opponent • AI Player</label></div>
+<div class="vid"><video id="myVideo" autoplay muted playsinline></video><span id="myFace">😎</span><label>You</label></div></div>
+<button class="act" id="cam">📷 Turn Camera On</button><button class="act ghost" id="mic">🎙️ Mic: On</button>
+<small>Live Beta video room: your camera preview works now. Friend-to-friend video calling opens when the signaling server is connected. Nothing is recorded.</small></div>
 
-<div class="card"><b>⭐ Private Room (Stars)</b><p><small>Private room me sirf invite wale dost, video call + chat. Isme betting house fee nahi — sirf room ke Stars lagenge.</small></p>
-<div class="chips" id="roomPrices"></div><button class="act gold" id="makeRoom">⭐ Private Room Banao</button>
-<input id="joinCode" placeholder="Room code daalo (jaise LG-1234)"><button class="act ghost" id="joinRoom">Room Join Karo</button>
-<div class="status" id="roomStatus"></div></div>
+<div class="card starsCard"><b>⭐ Telegram Stars Private Room</b><p><small>Create an invite-only room for friends with video call and chat. Private rooms have no coin-match house fee — the room itself is paid with Telegram Stars.</small></p><div class="starsGrid"><div class="starItem"><b>🔐 Private Room</b><span>⭐ 25–100</span><br><small>Invite-only match room</small></div><div class="starItem"><b>🚀 2x Coin Booster</b><span>⭐ 50</span><br><small>Double coin rewards</small></div><div class="starItem"><b>🎲 Extra Dice</b><span>⭐ 25</span><br><small>One bonus roll</small></div><div class="starItem"><b>👑 VIP Badge</b><span>⭐ 100</span><br><small>Show VIP status</small></div></div><small><b>Live Beta:</b> official Telegram Stars checkout is being connected. No Stars are charged until Telegram shows its official payment sheet. Never pay anyone outside Telegram.</small>
+<div class="chips" id="roomPrices"></div><button class="act gold" id="makeRoom">⭐ Create Private Room with Stars</button>
+<input id="joinCode" placeholder="Enter room code (e.g. LG-1234)"><button class="act ghost" id="joinRoom">Join Room</button>
+<div class="status" id="roomStatus"></div><button class="act ghost starBuy" data-item="2x Coin Booster" data-price="50">⭐ 2x Coin Booster — 50 Stars</button><button class="act ghost starBuy" data-item="Extra Dice" data-price="25">⭐ Extra Dice — 25 Stars</button><button class="act ghost starBuy" data-item="VIP Badge" data-price="100">⭐ VIP Badge — 100 Stars</button></div>
 </section>
 
 <section id="tab-board" class="hidden"><div class="card"><b>🏆 Leaderboard</b> <small>👥 <span class="sbCount">…</span> players</small><table><thead><tr><th>#</th><th>Player</th><th>Won</th><th>Lost</th><th>Coins</th></tr></thead><tbody id="lb"></tbody></table>
-<small>Live global leaderboard — sab players ke coins yahan dikhte hain.</small></div>
-<div class="card"><b>📜 Mere Matches</b><div class="log" id="history"></div></div></section>
+<small>Live global leaderboard — every player's coins appear here.</small></div>
+<div class="card"><b>📜 My Matches</b><div class="log" id="history"></div></div></section>
 
-<div class="card warn"><small>⚠️ <b>Important:</b> Ye demo hai — coins sirf game points hain. <b>Real paisa, crypto ya gambling nahi hai</b>, Stars bhi abhi charge nahi hote. Asli paiso wali betting ke liye legal permission, age/identity check aur secure server zaroori hai. Match beech me net jaane par refund policy real version me pehle se saaf likhi jayegi — abhi demo me resign/disconnect par stake opponent ko jata hai, isliye dhyan se khelo. Seed phrase / OTP / password maangne wala scammer hai.</small></div>
+<div class="card warn"><small>⚠️ <b>Live Beta — please read:</b> coins are game points only. <b>No real-money gambling, crypto, cash prizes or earnings are promised.</b> Telegram Stars are only for in-game private rooms, boosters and VIP items through Telegram's official checkout when it is enabled. If you resign or disconnect during a coin match, your stake goes to your opponent, so play carefully. Anyone asking for a seed phrase, OTP, password or payment outside Telegram is a scammer.</small></div>
 
-<nav class="nav"><button data-t="play" class="sel"><span>🎮</span>Play</button><button data-t="room"><span>📹</span>Room</button><button data-t="board"><span>🏆</span>Leaderboard</button></nav>
+<nav class="nav"><button data-t="play" class="sel"><span>🎮</span>Play</button><button data-t="room"><span>⭐</span>Stars Room</button><button data-t="board"><span>🏆</span>Leaderboard</button></nav>
 
 <script>
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
@@ -122,22 +123,22 @@ function drawIdle(){if(game==='snake')drawSnake([1,1]);else if(game==='ludo')dra
 /* ---------- match engine ---------- */
 $('start').onclick=()=>startMatch(stake);$('free').onclick=()=>startMatch(0);
 function startMatch(st){
- if(match)return alert('Pehle chal raha match khatam karo');
- if(S.coins<st)return alert('Coins kam hain! Free practice khelo.');
+ if(match)return alert('Finish your current match first');
+ if(S.coins<st)return alert('Not enough coins! Try Free Practice.');
  S.coins-=st;match={game,stake:st,turn:'you',over:false,pos:[game==='snake'?1:0,game==='snake'?1:0],board:initChess(),sel:null,ludo:game==='ludo'?newLudo():null};
  save();$('roll').disabled=game==='chess';$('resign').disabled=false;$('log').innerHTML='';
  log('Match start: '+game.toUpperCase()+' • stake '+st+' + '+st+' = pot '+(st*2)+' • winner '+(st?Math.floor(st*2*.9):0)+', house fee '+(st?st*2-Math.floor(st*2*.9):0));
- log('AI Manager: dice fair RNG se ayega, har move record hoga.');
- status(game==='chess'?'Tumhari chaal — safed mohra chuno ♟️':game==='ludo'?'Tum Red ho 🔴 — dice roll karo, 6 par token bahar':'Tumhari baari — dice roll karo 🎲');showDice(0);drawIdle();
+ log('AI Manager: dice use fair random rolls and every move is recorded.');
+ status(game==='chess'?'Your move — choose a white piece ♟️':game==='ludo'?'You are Red 🔴 — roll the dice; roll a 6 to leave base':'Your turn — roll the dice 🎲');showDice(0);drawIdle();
 }
 function settle(result,why){
  if(!match||match.over)return;match.over=true;let st=match.stake,win=Math.floor(st*2*.9);
- if(result==='win'){S.coins+=win;S.won++;status('🏆 Tum jeete! +'+win+' coins')}else if(result==='lose'){S.lost++;status('😢 Opponent jeeta. Stake gaya.')}else{S.coins+=st;S.draw++;status('🤝 Draw! Stake '+st+' refund ho gaya')}
+ if(result==='win'){S.coins+=win;S.won++;status('🏆 You win! +'+win+' coins')}else if(result==='lose'){S.lost++;status('😢 Opponent wins. Your stake is gone.')}else{S.coins+=st;S.draw++;status('🤝 Draw! Your '+st+' coin stake was refunded')}
  log('Result: '+result+' — '+why+(result==='draw'?' • refund '+st:' • winner payout '+win+', house fee '+(st*2-win)));
  S.history.unshift(new Date().toLocaleString()+' • '+match.game+' • stake '+st+' • '+result);S.history=S.history.slice(0,20);
  match=null;$('roll').disabled=true;$('resign').disabled=true;save();tg?.HapticFeedback?.notificationOccurred(result==='win'?'success':'warning');
 }
-$('resign').onclick=()=>{if(confirm('Resign karne par stake opponent ko jayega. Pakka?'))settle('lose','resign / disconnect — no refund policy (demo)')};
+$('resign').onclick=()=>{if(confirm('If you resign, your stake goes to your opponent. Are you sure?'))settle('lose','resign / disconnect — no refund')};
 $('roll').onclick=()=>{if(!match)return;if(match.game==='ludo')return ludoRoll();if(match.turn!=='you')return;rollFor(0);if(match&&match.turn==='ai')setTimeout(()=>match&&rollFor(1),900)};
 function rollFor(who){
  let d=1+Math.floor(Math.random()*6);$('dice').textContent=diceFace[d];tg?.HapticFeedback?.impactOccurred('medium');
@@ -145,12 +146,12 @@ function rollFor(who){
 }
 /* ---------- snake ---------- */
 const jumps={4:25,13:46,33:49,42:63,50:69,62:81,74:92,27:5,40:3,43:18,54:31,66:45,76:58,89:53,95:75,99:41};
-function drawSnake(pos){let h='<div class="snake">';for(let r=9;r>=0;r--)for(let c=0;c<10;c++){let n=r*10+(r%2?10-c:c+1);let t=(pos[0]===n?'🔴':'')+(pos[1]===n?'🔵':'');let j=jumps[n]?(jumps[n]>n?'🪜':'🐍'):'';h+='<div class="cell">'+(t?'<span class="tok">'+t+'</span>':(j||n))+'</div>'} $('boardWrap').innerHTML=h+'</div><div class="status">🔴 Tum: '+pos[0]+' &nbsp; 🔵 AI: '+pos[1]+'</div>'}
-function moveSnake(who,d){let p=match.pos;p[who]+=d;if(p[who]>100)p[who]=100-(p[who]-100);log((who?'AI':'Tum')+' ne '+d+' roll kiya → '+p[who]);
- if(jumps[p[who]]){log(jumps[p[who]]>p[who]?'🪜 Seedhi!':'🐍 Saanp kaat gaya!');p[who]=jumps[p[who]]}drawSnake(p);
- if(p[who]===100)return settle(who?'lose':'win','100 par pahuncha');
- match.turn=who?'you':'ai';status(who?'Tumhari baari 🎲':'AI ki baari…');$('roll').disabled=!!who;
- if(d===6&&!who){match.turn='you';$('roll').disabled=false;status('6 aya! Ek aur baari 🎉')}
+function drawSnake(pos){let h='<div class="snake">';for(let r=9;r>=0;r--)for(let c=0;c<10;c++){let n=r*10+(r%2?10-c:c+1);let t=(pos[0]===n?'🔴':'')+(pos[1]===n?'🔵':'');let j=jumps[n]?(jumps[n]>n?'🪜':'🐍'):'';h+='<div class="cell">'+(t?'<span class="tok">'+t+'</span>':(j||n))+'</div>'} $('boardWrap').innerHTML=h+'</div><div class="status">🔴 You: '+pos[0]+' &nbsp; 🔵 AI: '+pos[1]+'</div>'}
+function moveSnake(who,d){let p=match.pos;p[who]+=d;if(p[who]>100)p[who]=100-(p[who]-100);log((who?'AI':'You')+' rolled '+d+' → '+p[who]);
+ if(jumps[p[who]]){log(jumps[p[who]]>p[who]?'🪜 Ladder!':'🐍 Snake bite!');p[who]=jumps[p[who]]}drawSnake(p);
+ if(p[who]===100)return settle(who?'lose':'win','reached 100');
+ match.turn=who?'you':'ai';status(who?'Your turn 🎲':'AI turn…');$('roll').disabled=!!who;
+ if(d===6&&!who){match.turn='you';$('roll').disabled=false;status('You rolled a 6! Roll again 🎉')}
 }
 /* ---------- ludo (traditional 15x15 board, 4 tokens x 4 colours) ---------- */
 /* Progress per token: -1 = base, 0..50 = shared 52-cell track (start square = 0),
@@ -158,7 +159,7 @@ function moveSnake(who,d){let p=match.pos;p[who]+=d;if(p[who]>100)p[who]=100-(p[
 const LUDO_PATH=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
 const LUDO_SAFE=[0,8,13,21,26,34,39,47];
 const LUDO=[
- {key:'red',label:'🔴 Tum (Red)',short:'Red',start:0,homeCol:[[7,1],[7,2],[7,3],[7,4],[7,5]],base:[[2.2,2.2],[2.2,3.8],[3.8,2.2],[3.8,3.8]],arrow:[7,0,'→']},
+ {key:'red',label:'🔴 You (Red)',short:'Red',start:0,homeCol:[[7,1],[7,2],[7,3],[7,4],[7,5]],base:[[2.2,2.2],[2.2,3.8],[3.8,2.2],[3.8,3.8]],arrow:[7,0,'→']},
  {key:'green',label:'🟢 Green AI',short:'Green',start:13,homeCol:[[1,7],[2,7],[3,7],[4,7],[5,7]],base:[[2.2,11.2],[2.2,12.8],[3.8,11.2],[3.8,12.8]],arrow:[0,7,'↓']},
  {key:'yellow',label:'🟡 Yellow AI',short:'Yellow',start:26,homeCol:[[7,13],[7,12],[7,11],[7,10],[7,9]],base:[[11.2,11.2],[11.2,12.8],[12.8,11.2],[12.8,12.8]],arrow:[7,14,'←']},
  {key:'blue',label:'🔵 Blue AI',short:'Blue',start:39,homeCol:[[13,7],[12,7],[11,7],[10,7],[9,7]],base:[[11.2,2.2],[11.2,3.8],[12.8,2.2],[12.8,3.8]],arrow:[14,7,'↑']}
@@ -196,8 +197,8 @@ function drawLudo(){
  }));
  h+='</div><div class="ludoPlayers">'+LUDO.map((c,pi)=>{
   let fin=st.tokens[pi].filter(p=>p===56).length,out=st.tokens[pi].filter(p=>p>=0&&p<56).length;
-  return '<span class="'+c.key+'">'+c.label+' • 🏠'+fin+'/4'+(out?' • bahar '+out:'')+'</span>'}).join('')+
-  '</div><div class="status"><small>6 aane par token bahar • ★ safe square • opponent ko kaatne / 6 / token home par extra turn • chaaro token centre = jeet</small></div>';
+  return '<span class="'+c.key+'">'+c.label+' • 🏠'+fin+'/4'+(out?' • out '+out:'')+'</span>'}).join('')+
+  '</div><div class="status"><small>Roll a 6 to leave base • ★ safe square • extra turn for a capture, a 6, or bringing a token home • all 4 tokens in the centre wins</small></div>';
  $('boardWrap').innerHTML=h;
  document.querySelectorAll('.token.movable').forEach(t=>t.onclick=()=>ludoMoveToken(0,+t.dataset.ti));
 }
@@ -223,15 +224,15 @@ function ludoDoRoll(player){
 }
 function ludoApplyRoll(player,d){
  let m=match,st=m.ludo;if(st.turn!==player)return;st.dice=d;st.busy=false;
- log(LUDO[player].label+' ne dice me '+d+' laya');
- if(d===6){st.six++;if(st.six>=3){log('⚠️ Lagatar teesra 6 — ye turn cancel!');st.six=0;return ludoEndTurn(player,false)}}else st.six=0;
+ log(LUDO[player].label+' rolled '+d);
+ if(d===6){st.six++;if(st.six>=3){log('⚠️ Three 6s in a row — turn cancelled!');st.six=0;return ludoEndTurn(player,false)}}else st.six=0;
  let movable=ludoMovable(st,player,d);
- if(!movable.length){log(LUDO[player].short+' ka koi token chal nahi sakta'+(st.tokens[player].every(p=>p===-1)?' (6 chahiye)':''));
-  status(LUDO[player].label+': koi chaal nahi');return setTimeout(()=>{if(match===m&&st.turn===player)ludoEndTurn(player,false)},800)}
+ if(!movable.length){log(LUDO[player].short+' has no token that can move'+(st.tokens[player].every(p=>p===-1)?' (a 6 is needed)':''));
+  status(LUDO[player].label+': no move available');return setTimeout(()=>{if(match===m&&st.turn===player)ludoEndTurn(player,false)},800)}
  st.movableFor=player;
  if(player===0){st.movable=movable;drawLudo();
-  status('🎲 '+d+' aya — chamakta hua Red token chuno 👆');return}
- st.movable=movable;drawLudo();status(LUDO[player].label+' soch raha hai…');
+  status('🎲 You rolled '+d+' — choose a highlighted Red token 👆');return}
+ st.movable=movable;drawLudo();status(LUDO[player].label+' is thinking…');
  setTimeout(()=>{if(match===m&&st.turn===player&&st.movableFor===player)ludoMoveToken(player,ludoAiPick(st,player,d,movable))},650);
 }
 function ludoAiPick(st,player,d,movable){
@@ -252,26 +253,26 @@ function ludoMoveToken(player,ti){
  if(st.turn!==player||st.movableFor!==player||!st.movable.includes(ti))return;
  st.movable=[];st.movableFor=-1;let p=st.tokens[player][ti],np=p===-1?0:p+d;st.tokens[player][ti]=np;
  let captured=false,finished=np===56;
- if(p===-1)log(LUDO[player].label+' ka token ghar se bahar aya 🚪');
- else if(finished)log(LUDO[player].label+' ka token centre home pahuncha 🏠');
- else if(np>=51&&p<51)log(LUDO[player].label+' ka token home column me ghusa');
+ if(p===-1)log(LUDO[player].label+' token left base 🚪');
+ else if(finished)log(LUDO[player].label+' token reached the centre home 🏠');
+ else if(np>=51&&p<51)log(LUDO[player].label+' token entered the home column');
  if(np>=0&&np<=50){
   let g=ludoGlobal(player,np);
   if(!LUDO_SAFE.includes(g))st.tokens.forEach((toks,pi)=>{if(pi!==player)toks.forEach((op,oi)=>{
-   if(op>=0&&op<=50&&ludoGlobal(pi,op)===g){toks[oi]=-1;captured=true;log('💥 '+LUDO[player].short+' ne '+LUDO[pi].short+' ka token kaat diya! Wapas ghar.')}})});
-  else if(p!==-1)log(LUDO[player].short+' ★ safe square par hai');
+   if(op>=0&&op<=50&&ludoGlobal(pi,op)===g){toks[oi]=-1;captured=true;log('💥 '+LUDO[player].short+' captured '+LUDO[pi].short+'\'s token! Back to base.')}})});
+  else if(p!==-1)log(LUDO[player].short+' is on a ★ safe square');
  }
  drawLudo();
  if(st.tokens[player].every(t=>t===56))
-  return settle(player===0?'win':'lose',LUDO[player].short+' ke chaaro token home pahunche');
+  return settle(player===0?'win':'lose',LUDO[player].short+' brought all 4 tokens home');
  ludoEndTurn(player,d===6||captured||finished);
 }
 function ludoEndTurn(player,extra){
  if(!match||match.game!=='ludo')return;let m=match,st=m.ludo;
- if(!extra){st.turn=(player+1)%4;st.six=0}else log('🎉 '+LUDO[player].short+' ko extra turn!');
+ if(!extra){st.turn=(player+1)%4;st.six=0}else log('🎉 '+LUDO[player].short+' gets an extra turn!');
  drawLudo();
- if(st.turn===0){status(extra?'Extra turn! Phir dice roll karo 🎲':'Tumhari baari (Red) — dice roll karo 🎲');$('roll').disabled=false}
- else{status(LUDO[st.turn].label+' ki baari…');$('roll').disabled=true;
+ if(st.turn===0){status(extra?'Extra turn! Roll again 🎲':'Your turn (Red) — roll the dice 🎲');$('roll').disabled=false}
+ else{status(LUDO[st.turn].label+' turn…');$('roll').disabled=true;
   let next=st.turn;setTimeout(()=>{if(match===m&&match.ludo.turn===next)ludoDoRoll(next)},750)}
 }
 /* ---------- chess (simplified) ---------- */
@@ -294,27 +295,29 @@ function chessClick(i){if(!match||match.game!=='chess'||match.turn!=='you')retur
  if(b[i]!=='.'&&b[i]===b[i].toUpperCase()){match.sel=i;drawChess(b,i,moves(b,i))}}
 function doChess(from,to,who){let b=match.board,captured=b[to];b[to]=b[from];b[from]='.';
  if(b[to]==='P'&&to<8)b[to]='Q';if(b[to]==='p'&&to>55)b[to]='q';
- log((who?'AI':'Tum')+': '+glyph[b[to]]+' chaal'+(captured!=='.'?' • '+glyph[captured]+' mara':''));
- drawChess(b,null,[]);if(captured==='k')return settle('win','raja pakda');if(captured==='K')return settle('lose','raja pakda');
+ log((who?'AI':'You')+': '+glyph[b[to]]+' move'+(captured!=='.'?' • captured '+glyph[captured]:''));
+ drawChess(b,null,[]);if(captured==='k')return settle('win','king captured');if(captured==='K')return settle('lose','king captured');
  let legal=[];b.forEach((pc,i)=>{if(pc!=='.'&&(who?pc===pc.toUpperCase():pc!==pc.toUpperCase()))moves(b,i).forEach(j=>legal.push([i,j]))});
- if(!legal.length)return settle('draw','koi chaal nahi bachi (stalemate)');
- match.sel=null;match.turn=who?'you':'ai';status(who?'Tumhari chaal ♟️':'AI soch raha hai…');
+ if(!legal.length)return settle('draw','no moves left (stalemate)');
+ match.sel=null;match.turn=who?'you':'ai';status(who?'Your move ♟️':'AI is thinking…');
  if(!who)setTimeout(aiChess,700)}
 function aiChess(){if(!match||match.game!=='chess')return;let b=match.board,opts=[];
  b.forEach((pc,i)=>{if(pc!=='.'&&pc!==pc.toUpperCase())moves(b,i).forEach(j=>opts.push([i,j,(b[j]==='.'?0:val[b[j].toLowerCase()]*10)+Math.random()*3]))});
  opts.sort((a,b2)=>b2[2]-a[2]);if(opts.length)doChess(opts[0][0],opts[0][1],1)}
 /* ---------- room / video ---------- */
 [25,50,100].forEach(v=>{let b=document.createElement('button');b.className='chip'+(v===50?' sel':'');b.textContent='⭐ '+v;b.onclick=()=>{roomStars=v;document.querySelectorAll('#roomPrices .chip').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};$('roomPrices').appendChild(b)});
-$('makeRoom').onclick=()=>{let code='LG-'+Math.floor(1000+Math.random()*9000);$('roomStatus').textContent='✅ Room ready: '+code+' • ⭐'+roomStars+' (demo — Stars charge nahi hue)';log('Private room '+code+' bana (demo)')};
-$('joinRoom').onclick=()=>{$('roomStatus').textContent=$('joinCode').value.trim()?'✅ Room join request bheji: '+$('joinCode').value.trim()+' (demo)':'Pehle room code daalo'};
-$('cam').onclick=async()=>{try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('myVideo').srcObject=null;$('myFace').style.display='';$('cam').textContent='📷 Camera On Karo';return}
- stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$('myVideo').srcObject=stream;$('myFace').style.display='none';$('cam').textContent='📷 Camera Band Karo'}catch(e){alert('Camera permission nahi mili. Browser/Telegram settings me allow karo.')}};
+$('makeRoom').onclick=()=>{let code='LG-'+Math.floor(1000+Math.random()*9000);$('roomStatus').textContent='✅ Private room ready: '+code+' • ⭐'+roomStars+' Stars • Live Beta: no Stars charged until official Telegram checkout opens';log('Stars private room '+code+' created')};
+$('joinRoom').onclick=()=>{$('roomStatus').textContent=$('joinCode').value.trim()?'✅ Join request sent for room: '+$('joinCode').value.trim():'Enter a room code first'};
+$('cam').onclick=async()=>{try{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('myVideo').srcObject=null;$('myFace').style.display='';$('cam').textContent='📷 Turn Camera On';return}
+ stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});$('myVideo').srcObject=stream;$('myFace').style.display='none';$('cam').textContent='📷 Turn Camera Off'}catch(e){alert('Camera permission was not granted. Please allow it in your browser or Telegram settings.')}};
 $('mic').onclick=()=>{micOn=!micOn;if(stream)stream.getAudioTracks().forEach(t=>t.enabled=micOn);$('mic').textContent='🎙️ Mic: '+(micOn?'On':'Off')};
+$('starsRoomBtn').onclick=()=>document.querySelector('[data-t="room"]').click();
+document.querySelectorAll('.starBuy').forEach(b=>b.onclick=()=>alert('⭐ '+b.dataset.item+' — '+b.dataset.price+' Telegram Stars\n\nLive Beta: official Telegram Stars checkout is being connected. No Stars have been charged. Never pay anyone outside Telegram.'));
 /* ---------- leaderboard ---------- */
-function renderLB(){let name=tg?.initDataUnsafe?.user?.first_name||'Tum';
- if(sbRows&&sbRows.length){$('lb').innerHTML=sbRows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+escHtml(r.username||'Player')+(r.player_id===sbPlayerId?' (Tum)':'')+'</td><td>'+(r.wins||0)+'</td><td>—</td><td>🪙'+(+r.score||0).toLocaleString()+'</td></tr>').join('')}
+function renderLB(){let name=tg?.initDataUnsafe?.user?.first_name||'You';
+ if(sbRows&&sbRows.length){$('lb').innerHTML=sbRows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+escHtml(r.username||'Player')+(r.player_id===sbPlayerId?' (You)':'')+'</td><td>'+(r.wins||0)+'</td><td>—</td><td>🪙'+(+r.score||0).toLocaleString()+'</td></tr>').join('')}
  else{let rows=[[name,S.won,S.lost,S.coins]].sort((a,b)=>b[3]-a[3]);
  $('lb').innerHTML=rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+escHtml(r[0])+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>🪙'+r[3].toLocaleString()+'</td></tr>').join('')}
- $('history').innerHTML=S.history.length?S.history.map(h=>'<div>• '+h+'</div>').join(''):'<div>Abhi koi match nahi khela</div>'}
+ $('history').innerHTML=S.history.length?S.history.map(h=>'<div>• '+h+'</div>').join(''):'<div>No matches played yet</div>'}
 drawIdle();save();
 </script></body></html>
